@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "slug": "halo-lamp",
+  "name": "Halo Desk Lamp",
+  "tagline": "A balanced-arm task light with a choice of shades.",
+  "description": "Spun-metal shade, friction hinges that hold any angle and a dimmable LED bulb. Ships with a 2 m fabric cable.",
+  "currency": "USD",
+  "basePrice": 19000,
+  "model": { "url": "/models/halo-lamp.glb", "scale": 1, "position": [0, 0, 0] },
+  "environment": { "preset": "studio", "background": false },
+  "parts": [
+    { "id": "arm", "label": "Arm", "meshes": ["Arm_Lower", "Arm_Upper", "Joints"] },
+    { "id": "base-round", "label": "Round base", "meshes": ["Base_Round"] },
+    { "id": "base-square", "label": "Square base", "meshes": ["Base_Square"] },
+    { "id": "base-clamp", "label": "Desk clamp", "meshes": ["Base_Clamp"] },
+    { "id": "shade-dome", "label": "Dome shade", "meshes": ["Shade_Dome"] },
+    { "id": "shade-cone", "label": "Cone shade", "meshes": ["Shade_Cone"] },
+    { "id": "shade-cylinder", "label": "Cylinder shade", "meshes": ["Shade_Cylinder"] },
+    { "id": "bulb", "label": "Bulb", "meshes": ["Bulb"] },
+    { "id": "dimmer", "label": "Dimmer", "meshes": ["Dimmer"] }
+  ],
+  "options": [
+    {
+      "id": "finish",
+      "type": "material",
+      "label": "Metal finish",
+      "partIds": ["arm", "base-round", "base-square", "base-clamp"],
+      "defaultChoiceId": "brass",
+      "choices": [
+        { "id": "brass", "label": "Brushed brass", "price": 0, "swatch": "#c9a15b", "material": { "color": "#c9a15b", "metalness": 1, "roughness": 0.35 } },
+        { "id": "black", "label": "Matte black", "price": 0, "swatch": "#1f1f1f", "material": { "color": "#1f1f1f", "metalness": 0.2, "roughness": 0.7 } },
+        { "id": "chrome", "label": "Polished chrome", "price": 2000, "swatch": "#e6e8ea", "material": { "color": "#e6e8ea", "metalness": 1, "roughness": 0.08 } },
+        { "id": "white", "label": "Powder white", "price": 0, "swatch": "#efeee9", "material": { "color": "#efeee9", "metalness": 0, "roughness": 0.55 } }
+      ]
+    },
+    {
+      "id": "shade",
+      "type": "swap",
+      "label": "Shade",
+      "defaultChoiceId": "dome",
+      "choices": [
+        { "id": "dome", "label": "Dome", "price": 0, "partIds": ["shade-dome"] },
+        { "id": "cone", "label": "Cone", "price": 0, "partIds": ["shade-cone"] },
+        { "id": "cylinder", "label": "Cylinder", "price": 1500, "partIds": ["shade-cylinder"] }
+      ]
+    },
+    {
+      "id": "shade-color",
+      "type": "color",
+      "label": "Shade colour",
+      "partIds": ["shade-dome", "shade-cone", "shade-cylinder"],
+      "defaultChoiceId": "ivory",
+      "allowCustom": true,
+      "customPrice": 1500,
+      "choices": [
+        { "id": "ivory", "label": "Ivory", "color": "#efeadf", "price": 0 },
+        { "id": "sage", "label": "Sage", "color": "#9aab8e", "price": 0 },
+        { "id": "terracotta", "label": "Terracotta", "color": "#c06a48", "price": 0 },
+        { "id": "navy", "label": "Navy", "color": "#26324f", "price": 0 },
+        { "id": "black", "label": "Black", "color": "#202022", "price": 0 }
+      ]
+    },
+    {
+      "id": "base",
+      "type": "swap",
+      "label": "Base",
+      "defaultChoiceId": "round",
+      "choices": [
+        { "id": "round", "label": "Round weighted", "price": 0, "partIds": ["base-round"] },
+        { "id": "square", "label": "Square weighted", "price": 1000, "partIds": ["base-square"] },
+        { "id": "clamp", "label": "Desk clamp", "price": 1500, "partIds": ["base-clamp"] }
+      ]
+    },
+    {
+      "id": "bulb",
+      "type": "material",
+      "label": "Bulb",
+      "partIds": ["bulb"],
+      "defaultChoiceId": "warm",
+      "choices": [
+        { "id": "warm", "label": "Warm white 2700K", "price": 0, "swatch": "#ffcf8a", "material": { "color": "#fff6e5", "emissive": "#ffcf8a", "emissiveIntensity": 3, "roughness": 0.2 } },
+        { "id": "neutral", "label": "Neutral 4000K", "price": 0, "swatch": "#fff1dc", "material": { "color": "#ffffff", "emissive": "#fff1dc", "emissiveIntensity": 3, "roughness": 0.2 } },
+        { "id": "smart", "label": "Smart colour bulb", "price": 2500, "swatch": "#9ad0ff", "material": { "color": "#ffffff", "emissive": "#9ad0ff", "emissiveIntensity": 3, "roughness": 0.2 } }
+      ]
+    },
+    {
+      "id": "dimmer",
+      "type": "toggle",
+      "label": "Touch dimmer",
+      "description": "Stepless dimming from the base.",
+      "partIds": ["dimmer"],
+      "price": 1800,
+      "default": false
+    }
+  ],
+  "cameraPresets": [
+    { "id": "hero", "label": "Three-quarter", "position": [0.95, 0.6, 1.05], "target": [0.03, 0.2, 0] },
+    { "id": "side", "label": "Side", "position": [0.05, 0.25, 1.35], "target": [0.03, 0.2, 0] },
+    { "id": "shade", "label": "Shade", "position": [0.72, 0.16, 0.45], "target": [0.2, 0.2, 0] },
+    { "id": "base", "label": "Base", "position": [0.38, 0.24, 0.5], "target": [-0.03, 0.03, 0] }
+  ],
+  "hotspots": [
+    { "id": "hinges", "label": "Friction hinges", "description": "Holds any angle without springs.", "position": [-0.115, 0.34, 0.02], "cameraPresetId": "side" },
+    { "id": "shade", "label": "Spun-metal shade", "description": "Three profiles in five colours.", "position": [0.24, 0.24, 0.04], "cameraPresetId": "shade" },
+    { "id": "base", "label": "Weighted base", "description": "Cast iron core, or clamp it to the desk.", "position": [0.05, 0.03, 0.05], "cameraPresetId": "base" }
+  ],
+  "ar": { "enabled": true, "placement": "floor" }
+}

@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "slug": "aurora-chair",
+  "name": "Aurora Lounge Chair",
+  "tagline": "A deep, low lounge chair on a solid oak shell.",
+  "description": "Hand-finished solid oak shell, high-resilience foam cushions with removable covers and three base options. Built to order in 4–6 weeks.",
+  "currency": "USD",
+  "basePrice": 89000,
+  "model": { "url": "/models/aurora-chair.glb", "scale": 1, "position": [0, 0, 0] },
+  "environment": { "preset": "warm-studio", "background": false },
+  "parts": [
+    { "id": "upholstery", "label": "Cushions", "meshes": ["Cushion_Seat", "Cushion_Back"] },
+    { "id": "shell", "label": "Shell", "meshes": ["Shell"] },
+    { "id": "pillow", "label": "Lumbar pillow", "meshes": ["Pillow"] },
+    { "id": "legs-oak", "label": "Oak legs", "meshes": ["Legs_Oak"] },
+    { "id": "legs-steel", "label": "Steel hairpin legs", "meshes": ["Legs_Steel"] },
+    { "id": "base-swivel", "label": "Swivel base", "meshes": ["Base_Swivel"] }
+  ],
+  "options": [
+    {
+      "id": "fabric",
+      "type": "material",
+      "label": "Upholstery",
+      "partIds": ["upholstery", "pillow"],
+      "defaultChoiceId": "boucle",
+      "choices": [
+        {
+          "id": "boucle",
+          "label": "Bouclé",
+          "price": 0,
+          "swatch": "#d8cbb4",
+          "material": { "roughness": 1, "sheen": 0.5, "sheenRoughness": 0.8, "normalMap": "/textures/boucle-normal.png", "normalScale": 0.8, "textureRepeat": 3 }
+        },
+        {
+          "id": "velvet",
+          "label": "Cotton velvet",
+          "price": 12000,
+          "swatch": "#8a9a7b",
+          "material": { "roughness": 0.85, "sheen": 1, "sheenRoughness": 0.35 }
+        },
+        {
+          "id": "leather",
+          "label": "Aniline leather",
+          "price": 24000,
+          "swatch": "#7a4a2e",
+          "material": { "roughness": 0.42, "clearcoat": 0.35, "clearcoatRoughness": 0.5 }
+        }
+      ]
+    },
+    {
+      "id": "fabric-color",
+      "type": "color",
+      "label": "Upholstery colour",
+      "partIds": ["upholstery", "pillow"],
+      "defaultChoiceId": "oat",
+      "allowCustom": true,
+      "customPrice": 2500,
+      "choices": [
+        { "id": "oat", "label": "Oat", "color": "#d8cbb4", "price": 0 },
+        { "id": "sage", "label": "Sage", "color": "#8a9a7b", "price": 0 },
+        { "id": "terracotta", "label": "Terracotta", "color": "#b5603f", "price": 0 },
+        { "id": "ink", "label": "Ink", "color": "#2f3a56", "price": 0 },
+        { "id": "charcoal", "label": "Charcoal", "color": "#3a3a3c", "price": 0 }
+      ]
+    },
+    {
+      "id": "shell-finish",
+      "type": "material",
+      "label": "Shell finish",
+      "partIds": ["shell"],
+      "defaultChoiceId": "oak",
+      "choices": [
+        { "id": "oak", "label": "Natural oak", "price": 0, "swatch": "#c9a273", "material": { "color": "#ffffff", "map": "/textures/oak.png", "roughness": 0.55, "textureRepeat": 1.5 } },
+        { "id": "walnut", "label": "Smoked walnut", "price": 6000, "swatch": "#6b4a33", "material": { "color": "#7a5236", "map": "/textures/oak.png", "roughness": 0.5, "textureRepeat": 1.5 } },
+        { "id": "lacquer", "label": "Black lacquer", "price": 9000, "swatch": "#1c1c1e", "material": { "color": "#1c1c1e", "roughness": 0.3, "clearcoat": 1, "clearcoatRoughness": 0.15 } }
+      ]
+    },
+    {
+      "id": "base",
+      "type": "swap",
+      "label": "Base",
+      "defaultChoiceId": "oak-legs",
+      "choices": [
+        { "id": "oak-legs", "label": "Splayed oak legs", "price": 0, "partIds": ["legs-oak"] },
+        { "id": "hairpin", "label": "Steel hairpin legs", "price": 4000, "partIds": ["legs-steel"] },
+        { "id": "swivel", "label": "Swivel pedestal", "price": 9000, "partIds": ["base-swivel"] }
+      ]
+    },
+    {
+      "id": "pillow",
+      "type": "toggle",
+      "label": "Lumbar pillow",
+      "description": "Feather-filled, in the upholstery fabric.",
+      "partIds": ["pillow"],
+      "price": 3500,
+      "default": false
+    }
+  ],
+  "cameraPresets": [
+    { "id": "hero", "label": "Three-quarter", "position": [1.45, 1.05, 1.75], "target": [0, 0.38, 0] },
+    { "id": "front", "label": "Front", "position": [0, 0.75, 2.3], "target": [0, 0.4, 0] },
+    { "id": "side", "label": "Side", "position": [2.3, 0.7, 0], "target": [0, 0.4, 0] },
+    { "id": "base-detail", "label": "Base detail", "position": [0.9, 0.3, 0.95], "target": [0.15, 0.12, 0.15] }
+  ],
+  "hotspots": [
+    { "id": "oak-shell", "label": "Solid oak shell", "description": "FSC-certified oak, oiled by hand.", "position": [0.33, 0.6, 0.2], "cameraPresetId": "side" },
+    { "id": "cushions", "label": "Removable covers", "description": "Zipped covers over high-resilience foam.", "position": [0, 0.49, 0.25], "cameraPresetId": "front" },
+    { "id": "base", "label": "Three base styles", "description": "Oak legs, steel hairpins or a 360° swivel.", "position": [0.28, 0.12, 0.26], "cameraPresetId": "base-detail" }
+  ],
+  "ar": { "enabled": true, "placement": "floor" }
+}

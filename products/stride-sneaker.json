@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "slug": "stride-sneaker",
+  "name": "Stride Runner",
+  "tagline": "An everyday runner you design stitch by stitch.",
+  "description": "Engineered upper, cushioned collar and three interchangeable sole units. Made to order and shipped in 10 days.",
+  "currency": "USD",
+  "basePrice": 14000,
+  "model": { "url": "/models/stride-sneaker.glb", "scale": 1, "position": [0, 0, 0] },
+  "environment": { "preset": "studio", "background": false },
+  "parts": [
+    { "id": "upper", "label": "Upper", "meshes": ["Upper", "Tongue"] },
+    { "id": "accents", "label": "Accents", "meshes": ["Toe_Cap", "Heel_Counter", "Collar"] },
+    { "id": "laces", "label": "Laces", "meshes": ["Laces"] },
+    { "id": "heel-tab", "label": "Heel tab", "meshes": ["Heel_Tab"] },
+    { "id": "sole-classic", "label": "Classic cupsole", "meshes": ["Sole_Classic"] },
+    { "id": "sole-chunky", "label": "Chunky platform", "meshes": ["Sole_Chunky"] },
+    { "id": "sole-trail", "label": "Trail lug sole", "meshes": ["Sole_Trail"] }
+  ],
+  "options": [
+    {
+      "id": "upper-material",
+      "type": "material",
+      "label": "Upper material",
+      "partIds": ["upper"],
+      "defaultChoiceId": "knit",
+      "choices": [
+        { "id": "knit", "label": "Engineered knit", "price": 0, "swatch": "#d9d8d2", "material": { "roughness": 0.9, "sheen": 0.4, "sheenRoughness": 0.7, "normalMap": "/textures/knit-normal.png", "normalScale": 1, "textureRepeat": 1 } },
+        { "id": "suede", "label": "Suede", "price": 1500, "swatch": "#a58a6a", "material": { "roughness": 1, "sheen": 0.9, "sheenRoughness": 0.9 } },
+        { "id": "leather", "label": "Full-grain leather", "price": 3000, "swatch": "#f0efe9", "material": { "roughness": 0.35, "clearcoat": 0.25, "clearcoatRoughness": 0.4 } }
+      ]
+    },
+    {
+      "id": "upper-color",
+      "type": "color",
+      "label": "Upper colour",
+      "partIds": ["upper"],
+      "defaultChoiceId": "chalk",
+      "allowCustom": true,
+      "customPrice": 1000,
+      "choices": [
+        { "id": "chalk", "label": "Chalk", "color": "#ecebe6", "price": 0 },
+        { "id": "slate", "label": "Slate", "color": "#59616b", "price": 0 },
+        { "id": "forest", "label": "Forest", "color": "#2f5d46", "price": 0 },
+        { "id": "cobalt", "label": "Cobalt", "color": "#2b4fb3", "price": 0 },
+        { "id": "ember", "label": "Ember", "color": "#c8442b", "price": 0 }
+      ]
+    },
+    {
+      "id": "accent-color",
+      "type": "color",
+      "label": "Accent colour",
+      "partIds": ["accents"],
+      "defaultChoiceId": "black",
+      "choices": [
+        { "id": "black", "label": "Black", "color": "#1d1d1f", "price": 0 },
+        { "id": "white", "label": "Off-white", "color": "#f4f4f2", "price": 0 },
+        { "id": "gum", "label": "Gum", "color": "#b0763f", "price": 0 },
+        { "id": "volt", "label": "Volt", "color": "#c6e13a", "price": 500 }
+      ]
+    },
+    {
+      "id": "sole",
+      "type": "swap",
+      "label": "Sole unit",
+      "defaultChoiceId": "classic",
+      "choices": [
+        { "id": "classic", "label": "Classic cupsole", "price": 0, "partIds": ["sole-classic"] },
+        { "id": "chunky", "label": "Chunky platform", "price": 2000, "partIds": ["sole-chunky"] },
+        { "id": "trail", "label": "Trail lugs", "price": 2500, "partIds": ["sole-trail"] }
+      ]
+    },
+    {
+      "id": "lace-color",
+      "type": "color",
+      "label": "Laces",
+      "partIds": ["laces"],
+      "defaultChoiceId": "white",
+      "choices": [
+        { "id": "white", "label": "White", "color": "#f4f4f2", "price": 0 },
+        { "id": "black", "label": "Black", "color": "#1d1d1f", "price": 0 },
+        { "id": "signal", "label": "Signal orange", "color": "#ff6a2b", "price": 300 }
+      ]
+    },
+    {
+      "id": "heel-tab",
+      "type": "toggle",
+      "label": "Reflective heel tab",
+      "description": "3M-style reflective pull tab for night runs.",
+      "partIds": ["heel-tab"],
+      "price": 800,
+      "default": true
+    }
+  ],
+  "cameraPresets": [
+    { "id": "hero", "label": "Three-quarter", "position": [0.45, 0.26, 0.5], "target": [0, 0.05, 0] },
+    { "id": "side", "label": "Lateral side", "position": [0, 0.1, 0.62], "target": [0, 0.05, 0] },
+    { "id": "top", "label": "Top", "position": [0.02, 0.62, 0.01], "target": [0, 0.04, 0] },
+    { "id": "heel", "label": "Heel", "position": [-0.5, 0.2, 0.22], "target": [-0.08, 0.06, 0] }
+  ],
+  "hotspots": [
+    { "id": "knit", "label": "Engineered upper", "description": "Zoned stretch where your foot flexes.", "position": [0.08, 0.08, 0.04], "cameraPresetId": "side" },
+    { "id": "collar", "label": "Padded collar", "description": "Memory foam around the ankle.", "position": [-0.11, 0.1, 0.03], "cameraPresetId": "heel" },
+    { "id": "sole", "label": "Swappable sole", "description": "Three sole units share one upper last.", "position": [0.02, 0.015, 0.05], "cameraPresetId": "side" }
+  ],
+  "ar": { "enabled": true, "placement": "floor" }
+}

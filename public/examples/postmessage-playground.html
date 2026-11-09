@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Facet embed — postMessage playground</title>
+    <style>
+      :root { --border: #dcdcd7; --muted: #5d5d66; font-family: system-ui, sans-serif; color: #18181b; }
+      body { margin: 0; background: #f6f6f4; }
+      main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 16px; }
+      @media (min-width: 900px) { main { grid-template-columns: 1fr 320px; } }
+      .panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+      label { display: block; font-size: 14px; font-weight: 600; margin: 8px 0 4px; }
+      input, select, button { font: inherit; min-height: 40px; box-sizing: border-box; width: 100%; border-radius: 8px; border: 1px solid var(--border); padding: 0 10px; background: #fff; }
+      button { background: #1f2937; color: #fff; border: 0; margin-top: 8px; cursor: pointer; }
+      button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+      pre { font-size: 12px; max-height: 280px; overflow: auto; background: #18181b; color: #f6f6f4; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
+      p { color: var(--muted); font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>postMessage playground</h1>
+        <p>
+          A plain HTML page (no framework) embedding the configurator with <code>embed.js</code>. Open it from any origin with
+          <code>?app=https://your-configurator.example.com&amp;product=aurora-chair</code>.
+        </p>
+        <div id="slot" class="panel" style="padding: 0; overflow: hidden"></div>
+      </div>
+      <div class="panel">
+        <form id="set-option">
+          <label for="option-id">Option id</label>
+          <input id="option-id" value="base" />
+          <label for="option-value">Value (choice id, #rrggbb, true/false)</label>
+          <input id="option-value" value="swivel" />
+          <button type="submit">setOption</button>
+        </form>
+        <button type="button" id="get">getConfiguration</button>
+        <button type="button" id="shot">captureScreenshot</button>
+        <label for="log">Events and responses</label>
+        <pre id="log" aria-live="polite"></pre>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var app = (params.get("app") || location.origin).replace(/\/$/, "");
+        var product = params.get("product") || "aurora-chair";
+        var log = document.getElementById("log");
+        // Exposed for automated tests and for poking around in devtools.
+        window.facetEvents = [];
+
+        function write(label, data) {
+          log.textContent = label + " " + JSON.stringify(data, null, 1).slice(0, 400) + "\n\n" + log.textContent;
+        }
+
+        var script = document.createElement("script");
+        script.src = app + "/embed.js";
+        script.onload = function () {
+          var options = { product: product, origin: app };
+          if (params.get("accent")) options.accent = params.get("accent");
+          var configurator = window.FacetConfigurator.mount("#slot", options);
+          window.configurator = configurator;
+          ["ready", "change", "addToCart"].forEach(function (type) {
+            configurator.on(type, function (c) {
+              window.facetEvents.push({ type: type, total: c.price.total, code: c.code });
+              write(type, { total: c.price.total, code: c.code });
+            });
+          });
+          document.addEventListener("facet:addtocart", function (e) {
+            window.facetEvents.push({ type: "dom:addtocart", total: e.detail.price.total });
+          });
+          document.getElementById("set-option").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var raw = document.getElementById("option-value").value;
+            var value = raw === "true" ? true : raw === "false" ? false : raw;
+            configurator.setOption(document.getElementById("option-id").value, value).then(
+              function (s) { write("setOption ok", s); },
+              function (err) { write("setOption error", err.message); }
+            );
+          });
+          document.getElementById("get").addEventListener("click", function () {
+            configurator.getConfiguration().then(function (c) { write("configuration", c); });
+          });
+          document.getElementById("shot").addEventListener("click", function () {
+            configurator.captureScreenshot().then(function (url) {
+              var w = window.open();
+              if (w) w.document.body.innerHTML = '<img alt="Configurator screenshot" src="' + url + '">';
+            });
+          });
+        };
+        script.onerror = function () { write("error", "Could not load " + script.src); };
+        document.head.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>

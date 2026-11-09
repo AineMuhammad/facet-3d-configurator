@@ -1,0 +1,33 @@
+# dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/.next-e2e/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# generated at build time
+/public/embed.js
+/models-src/
+
+# local data (uploads from the local storage driver)
+/.data/
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+
+# env files: never commit secrets
+.env*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel

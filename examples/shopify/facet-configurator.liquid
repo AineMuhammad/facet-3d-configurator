@@ -1,0 +1,67 @@
+{% comment %}
+  Facet 3D configurator — Shopify theme section (Online Store 2.0).
+
+  1. Copy this file to sections/facet-configurator.liquid in your theme.
+  2. Add the section to your product template and set "Configurator URL" and "Product slug".
+  3. The configurator posts the shopper's choices into hidden line-item properties, so the
+     order shows exactly what was configured (and the share code to rebuild it).
+
+  Pricing: Shopify does not accept a price from the storefront. Either
+    a) create variants at your price points and pick the variant whose price matches
+       `configuration.price.total` (simple, works on every plan), or
+    b) use a Cart Transform function / pricing app that calls
+       {{ configurator_url }}/api/products/<slug>/quote?c=<code> to set the line price.
+  Never trust the browser total for payment.
+{% endcomment %}
+
+{%- assign configurator_url = section.settings.configurator_url | default: 'https://configurator.example.com' -%}
+{%- assign slug = section.settings.slug | default: product.handle -%}
+{%- assign form_id = 'facet-form-' | append: section.id -%}
+
+<div class="facet-configurator-section page-width">
+  <div id="facet-{{ section.id }}"></div>
+
+  {% form 'product', product, id: form_id %}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <input type="hidden" name="properties[Configuration]" data-facet-summary>
+    <input type="hidden" name="properties[_Configuration code]" data-facet-code>
+    <p class="facet-price" data-facet-price aria-live="polite">{{ product.price | money }}</p>
+    <button type="submit" class="button button--primary" data-facet-submit disabled>
+      {{ 'products.product.add_to_cart' | t }}
+    </button>
+  {% endform %}
+</div>
+
+<script src="{{ configurator_url }}/embed.js" async onload="facetInit{{ section.id | replace: '-', '_' }}()"></script>
+<script>
+  function facetInit{{ section.id | replace: '-', '_' }}() {
+    var form = document.getElementById('facet-form-{{ section.id }}');
+    var configurator = window.FacetConfigurator.mount('#facet-{{ section.id }}', { product: {{ slug | json }}, cart: false });
+    var currency = {{ cart.currency.iso_code | json }};
+
+    function apply(configuration) {
+      form.querySelector('[data-facet-summary]').value = configuration.summary
+        .map(function (row) { return row.optionLabel + ': ' + row.valueLabel; })
+        .join(' | ');
+      form.querySelector('[data-facet-code]').value = configuration.code;
+      form.querySelector('[data-facet-price]').textContent = new Intl.NumberFormat(undefined, {
+        style: 'currency', currency: configuration.price.currency || currency
+      }).format(configuration.price.total / 100);
+      form.querySelector('[data-facet-submit]').disabled = false;
+    }
+
+    configurator.on('ready', apply);
+    configurator.on('change', apply);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "3D configurator",
+  "settings": [
+    { "type": "text", "id": "configurator_url", "label": "Configurator URL", "info": "e.g. https://configurator.yourstore.com" },
+    { "type": "text", "id": "slug", "label": "Product slug", "info": "Defaults to the product handle" }
+  ],
+  "presets": [{ "name": "3D configurator" }]
+}
+{% endschema %}
