@@ -411,3 +411,7 @@ container on every push to `main` and every pull request.
   that are missing from the model.
 - **AR button missing on a phone**: Quick Look needs Safari on iOS 12+; Scene Viewer needs Chrome with
   Google Play Services for AR.
+
+## License
+
+Commercial license — see [LICENSE.md](LICENSE.md). Not for redistribution or resale as source code. Third-party asset credits are in [CREDITS.md](CREDITS.md).

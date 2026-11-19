@@ -2,6 +2,7 @@
   "name": "facet-configurator",
   "version": "0.1.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
   "scripts": {
     "setup": "tsx scripts/setup-env.ts",
     "dev": "next dev",
