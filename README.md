@@ -8,7 +8,9 @@ define options) and put the configurator in any storefront with one script tag a
 API. The kit ships with three demo products, an import script that compresses models for the web, and
 unit and end-to-end tests.
 
-> **Screenshots:** _add your own here, e.g. `docs/screenshot-configurator.png`, `docs/screenshot-admin.png`, `docs/screenshot-embed.png`._
+![Configurator page](docs/screenshots/configurator.jpg)
+
+![Storefront with the hero configurator](docs/screenshots/storefront.jpg)
 
 ---
 
